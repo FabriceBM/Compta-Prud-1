@@ -14,7 +14,8 @@ validés pour l'année en cours : établissement, calendrier, modalités d'éval
 - **Public** : Master SAFIR, M2 en alternance, Université Paris 1 Panthéon-Sorbonne *(à confirmer)*.
 - **Format** : séances de 4 heures, en général 2 h de cours puis 2 h de travaux dirigés sur Excel et en Python.
 - **Prérequis** : actualisation, probabilités, notions de comptabilité d'assurance. Le
-  [polycopié de prérequis](prerequis/index.qmd) les reprend pas à pas, avec des exercices corrigés.
+  [polycopié de prérequis](prerequis/index.qmd) les reprend pas à pas, avec des exercices corrigés,
+  et ses fiches de synthèse en donnent l'essentiel, unité par unité, avec des exercices pour s'entraîner.
 
 ## Acquis d'apprentissage
 

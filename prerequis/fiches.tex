@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+% Fiches de synthèse des prérequis : une fiche par unité du polycopié (main.tex), à distribuer.
+% Même mise en forme que le polycopié (preambule.tex).
+\input{preambule}
+
+% Version étudiant par défaut ; `make pdf` produit aussi fiches-corrige.pdf en définissant \Corrige.
+\ifdefined\Corrige\correctiontrue\else\correctionfalse\fi
+
+% ---------------------------------------------------------------------------------------------
+%  Pour compléter une fiche
+%   - un exercice : dans la fiche voulue, sur le modèle
+%       \begin{exercice}[\astuce titre]   (\astuce : exercice astucieux ; l'omettre sinon)
+%       énoncé
+%       \end{exercice}
+%       \begin{corrige}
+%       corrigé (n'apparaît que dans fiches-corrige.pdf)
+%       \end{corrige}
+%   - une référence : une ligne dans la boîte « Pour aller plus loin » qui clôt la fiche.
+%  Version étudiant : chaque fiche commence sur une page impaire (\fichesuivante) ; imprimée en
+%  recto verso, une fiche tient sur une feuille tant qu'elle ne dépasse pas deux pages (c'est le
+%  cas des six fiches). Version corrigée : les fiches s'enchaînent, sans page blanche.
+% ---------------------------------------------------------------------------------------------
+
+% Sections numérotées « Fiche n », comme l'unité n du polycopié ; exercices 1.a, 1.b…, pour ne
+% pas les confondre avec ceux du polycopié (1.1, 1.2…).
+\titleformat{\section}{\Large\bfseries\sffamily\color{bleuactu}}{Fiche~\thesection}{0.8em}{}
+\renewcommand{\theexo}{\thesection.\alph{exo}}
+\newcommand{\astuce}{$\bigstar$\ }
+\newcommand{\fichesuivante}{\clearpage\ifcorrection\else
+  \ifodd\value{page}\else\null\thispagestyle{empty}\clearpage\fi\fi}
+\newcommand{\objectif}[1]{\noindent\textit{Savoir-faire visé :} #1\par\medskip}
+\newenvironment{vraifaux}%
+  {\par\noindent\textbf{\sffamily\color{bleuactu}Vrai ou faux ? Cinq minutes, de mémoire, en justifiant.}%
+   \begin{enumerate}[label=\arabic*.,nosep,leftmargin=*]}%
+  {\end{enumerate}\par\smallskip}
+
+\fancyhead[L]{\small\sffamily\color{grisactu}Prérequis --- Fiches de synthèse\ifcorrection{} (version corrigée)\fi}
+
+\title{\vspace{-1.8cm}\sffamily\bfseries\color{bleuactu}
+       Prérequis de comptabilité prudentielle\\[1mm]
+       \large\mdseries\color{black}Fiches de synthèse : l'essentiel de chaque unité et des exercices
+       \ifcorrection\\[1mm]\color{vertactu}Version corrigée\fi}
+\author{\sffamily Fabrice Borel-Mathurin}
+\date{\vspace{-3mm}\sffamily\small Université Paris 1 Panthéon-Sorbonne --- Master 2 en alternance}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-6mm}
+
+\begin{refreg}
+\textbf{Mode d'emploi.} Une fiche par unité du polycopié de prérequis, avec ses notations, à
+reprendre après l'unité correspondante. Chaque fiche donne l'essentiel (formules, réflexes,
+pièges), un vrai-ou-faux pour se tester de mémoire, puis des exercices qui complètent ceux du
+polycopié sans les répéter. \astuce signale un exercice astucieux : un piège, une lecture
+inverse ou un paradoxe à expliquer. Les corrigés sont publiés sur le site du cours.
+\end{refreg}
+
+% =============================================================================================
+\section{Un flux certain}
+% =============================================================================================
+\objectif{ramener un flux futur à sa valeur d'aujourd'hui, et dire ce que contient un taux.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Actualisation} : $V_0 = \dfrac{C}{(1+r)^n} = C\,v^{\,n}$, avec $v = (1+r)^{-1}$ ;
+        \textbf{capitalisation} : $C\,(1+r)^n$.
+  \item $V_0$ baisse quand $r$ monte et quand $n$ s'éloigne. Sa sensibilité au taux croît avec
+        l'horizon : $\dfrac{\Delta V_0}{V_0} \approx -\dfrac{n}{1+r}\,\Delta r$.
+  \item \textbf{Taux sur une fraction $1/k$ d'année} : équivalent $(1+r)^{1/k}-1$, seul cohérent
+        avec la capitalisation ; proportionnel $r/k$, qui surestime le rendement.
+  \item \textbf{Taux continu} $\delta$ : $V_0 = C\,e^{-\delta n}$ ; il équivaut au taux annuel
+        $r$ si $\delta = \ln(1+r)$.
+  \item \textbf{Intérêts monétaires} (moins d'un an) : $I = C \times r \times \text{jours}/\text{base}$,
+        base 360 ou 365.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Un taux s'annonce avec sa convention : périodicité, base de jours, actuariel ou continu.
+  \item Un taux peut être négatif : alors $v > 1$ et un flux futur vaut \emph{plus} aujourd'hui que son montant.
+  \item Dans la meilleure estimation, le taux n'est pas choisi : il est lu, échéance par
+        échéance, sur la courbe des taux sans risque publiée par l'EIOPA (unité~3).
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item Si le taux double, la valeur actuelle d'un flux est divisée par deux.
+  \item Un taux mensuel proportionnel de 0,5\,\% équivaut à un taux annuel de 6\,\%.
+  \item Avec un taux négatif, un flux de 100 payable dans deux ans vaut plus de 100 aujourd'hui.
+  \item À 2\,\%, une hausse de 1 point des taux fait perdre environ un quart de sa valeur à un flux payable dans 30 ans.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Faux.} $V_0 = C(1+r)^{-n}$ n'est pas proportionnel à $1/r$ : à 10 ans, 100 vaut
+82,03 à 2\,\% et 67,56 à 4\,\%. \textbf{2. Faux.} $(1{,}005)^{12} - 1 = 6{,}17\,\%$ : le taux
+proportionnel sous-estime le taux annuel effectif. \textbf{3. Vrai.} $v > 1$ quand $r < 0$.
+\textbf{4. Vrai.} $100/1{,}02^{30} = 55{,}21$ et $100/1{,}03^{30} = 41{,}20$ : $-25{,}4\,\%$
+(exercice~1.a).
+\end{corrige}
+
+\begin{exercice}[même flux, trois horizons]
+Un flux de 100\,\euro{} est payable dans 1 an, 10 ans ou 30 ans.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer sa valeur actuelle au taux de 2\,\%, puis de 3\,\%.
+  \item Calculer la variation relative et la comparer à l'approximation $-\frac{n}{1+r}\,\Delta r$.
+  \item Lequel, d'un assureur vie ou d'un assureur automobile, voit ses provisions le plus
+        bouger quand les taux varient ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Horizon & À 2\,\% & À 3\,\% & Variation exacte & Approximation \\
+\midrule
+1 an   & 98,04 & 97,09 & $-0{,}97\,\%$  & $-0{,}98\,\%$ \\
+10 ans & 82,03 & 74,41 & $-9{,}30\,\%$  & $-9{,}80\,\%$ \\
+30 ans & 55,21 & 41,20 & $-25{,}37\,\%$ & $-29{,}41\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+L'approximation est excellente à un an et surestime la baisse à long terme : la relation
+valeur-taux est convexe (unité~3). L'assureur vie, dont les engagements s'étendent sur des
+décennies, voit ses provisions bouger bien plus qu'un assureur automobile, qui règle l'essentiel
+de ses sinistres en quelques années.
+\end{corrige}
+
+\begin{exercice}[\astuce le taux négatif]
+En 2020, un zéro-coupon d'État à 2 ans, remboursé 100, cote 100,40.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer son taux actuariel.
+  \item Un assureur doit verser 1\,M\euro{} dans deux ans. Que vaut cet engagement actualisé à ce taux ?
+  \item Pourquoi ne pas vendre ce titre 100,40 et garder 100 en billets jusqu'à l'échéance ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $(1+r)^2 = 100/100{,}40$, d'où $r = -0{,}20\,\%$.
+
+\noindent\textbf{(b)} $1\,000\,000 \times 1{,}004 = 1\,004\,000$\,\euro{} : l'engagement vaut plus
+que son montant. Provisionner coûte plus que payer.
+
+\noindent\textbf{(c)} En théorie, c'est un gain sans risque de 0,40 par titre : un arbitrage. En
+pratique, détenir des billets en masse a un coût (stockage, transport, assurance, sécurité), et les
+dépôts bancaires étaient eux-mêmes rémunérés à un taux négatif (le taux de la facilité de dépôt de
+la BCE est resté négatif de 2014 à 2022). L'absence d'arbitrage ne borne donc pas les taux à zéro.
+Les taux sans risque de l'EIOPA ont été négatifs sur les maturités courtes pendant plusieurs années :
+les formules de la fiche s'appliquent telles quelles.
+\end{corrige}
+
+\begin{exercice}[\astuce même « 3\,\% », deux valeurs]
+Un générateur de scénarios économiques (séances 5 et 6) produit un taux \emph{continu} de 3\,\% ; la
+courbe de l'EIOPA donne un taux \emph{annuel} de 3\,\%.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Actualiser 100 payable dans 30 ans dans chacune des deux conventions.
+  \item Quel taux annuel équivaut à un taux continu de 3\,\% ?
+  \item Que se passe-t-il si l'on mélange les deux conventions dans un même calcul ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $100\,e^{-0{,}03 \times 30} = 40{,}66$ et $100/1{,}03^{30} = 41{,}20$ : 1,3\,\% d'écart.
+\textbf{(b)} $e^{0{,}03} - 1 = 3{,}045\,\%$ : le taux continu actualise plus fort.
+\textbf{(c)} Un biais qui croît avec l'horizon et passe inaperçu, puisque les deux taux
+« s'appellent » 3\,\%. Une telle erreur suffit à faire échouer le test de martingale d'un
+générateur de scénarios (séances 5 et 6) : vérifier la convention avant de comparer.
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~1 (exercices 1.1 à 1.4). \\
+Directive 2009/138/CE, art.~77, §\,2 : actualisation des flux futurs au moyen de la courbe des
+taux sans risque pertinente.
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\fichesuivante
+% =============================================================================================
+\section{Un échéancier certain}
+% =============================================================================================
+\objectif{valoriser une suite de flux, utiliser les rentes certaines, lire un taux de rendement.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Valeur actuelle nette} : $\mathrm{VAN} = -C_0 + \sum_{k=1}^{n} C_k\,(1+r)^{-t_k}$.
+  \item \textbf{Rente certaine} de 1 en fin de période : $a_{\overline{n}|r} = \dfrac{1-(1+r)^{-n}}{r}$ ;
+        en début de période : $(1+r)\,a_{\overline{n}|r}$.
+  \item \textbf{Rente perpétuelle} : $1/r$ ; croissant au taux $g < r$ : $D_1/(r-g)$ (unité~4).
+  \item \textbf{Taux de rendement interne} $\rho$ : le taux qui annule la VAN, obtenu par essais successifs.
+  \item \textbf{Absence d'opportunité d'arbitrage} : deux échéanciers aux flux identiques ont le même prix.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Fixer les conventions avant de calculer : flux en début ou en fin de période, taux constant ou non.
+  \item $a_{\overline{n}|r}$ se lit comme un nombre d'années de versement « en valeur d'aujourd'hui ».
+  \item On ne remplace pas un échéancier par un flux unique à sa date moyenne : $t \mapsto v^{\,t}$ est convexe.
+  \item Quand les flux changent plusieurs fois de signe, le TRI peut ne pas être unique : on compare des VAN.
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item Une rente perpétuelle de 3\,\euro{} par an vaut 100\,\euro{} au taux de 3\,\%.
+  \item Verser une rente en début plutôt qu'en fin d'année multiplie sa valeur par $(1+r)$.
+  \item 1\,000\,\euro{} par an pendant 20 ans valent autant que 20\,000\,\euro{} payés dans 10 ans et demi.
+  \item Un échéancier a toujours un et un seul taux de rendement interne.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Vrai.} $3/0{,}03 = 100$. \textbf{2. Vrai.} Chaque flux est avancé d'une période.
+\textbf{3. Faux.} La rente vaut plus, pour tout taux positif ; à 3\,\% : 14\,878 contre 14\,664 (exercice~2.c). \textbf{4. Faux.} Il peut y en
+avoir plusieurs, ou aucun (exercice~2.b).
+\end{corrige}
+
+\begin{exercice}[\astuce ce que pèsent les flux lointains]
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Comparer la valeur d'une rente de 1 par an pendant 30 ans à celle d'une rente perpétuelle,
+        au taux de 3\,\%, puis de 1\,\%.
+  \item Quelle part de la valeur de la rente perpétuelle les flux au-delà de 30 ans représentent-ils
+        dans chaque cas ?
+  \item La courbe de l'EIOPA n'est observée sur le marché que jusqu'à une certaine maturité, puis
+        extrapolée. Pourquoi cette extrapolation pèse-t-elle plus lourd quand les taux sont bas ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} À 3\,\% : $a_{\overline{30}|} = 19{,}60$ contre $1/0{,}03 = 33{,}33$. À 1\,\% :
+$25{,}81$ contre $100$.
+
+\noindent\textbf{(b)} Les flux au-delà de 30 ans pèsent $41\,\%$ de la valeur à 3\,\%, mais
+$74\,\%$ à 1\,\%.
+
+\noindent\textbf{(c)} Plus le taux est bas, moins les flux lointains sont écrasés par
+l'actualisation : la valeur d'un engagement long dépend alors surtout de la partie extrapolée de
+la courbe, qui n'est pas une donnée de marché. D'où l'importance réglementaire de la méthode
+d'extrapolation et du taux vers lequel elle converge (séance~4).
+\end{corrige}
+
+\begin{exercice}[\astuce deux taux de rendement]
+Une opération comporte un décaissement de 100 aujourd'hui, un encaissement de 230 dans un an et un
+décaissement de 132 dans deux ans.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer la VAN aux taux de 5\,\%, 15\,\% et 25\,\%.
+  \item Trouver tous les taux de rendement interne (poser $x = 1+\rho$).
+  \item L'opération est-elle intéressante si le taux de marché vaut 12\,\% ? 22\,\% ? Que vaut ici le
+        critère « TRI supérieur au taux de marché » ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $-0{,}68$ ; $+0{,}19$ ; $-0{,}48$.
+
+\noindent\textbf{(b)} $100x^2 - 230x + 132 = 0$, d'où $x = 1{,}1$ ou $x = 1{,}2$ : deux TRI, 10\,\%
+et 20\,\%.
+
+\noindent\textbf{(c)} La VAN n'est positive qu'entre 10\,\% et 20\,\% : l'opération est intéressante
+à 12\,\%, pas à 22\,\%. Le critère « TRI supérieur au taux de marché » ne tranche plus : 12\,\% est
+au-dessus d'un TRI et au-dessous de l'autre. Seule la VAN au taux de marché tranche. Les flux d'un contrat d'assurance
+changent souvent plusieurs fois de signe (frais d'acquisition, primes, prestations) : c'est
+pourquoi on raisonne en valeur actuelle, jamais en « rendement » du contrat.
+\end{corrige}
+
+\begin{exercice}[\astuce la date moyenne]
+Pour gagner du temps, un analyste actualise une rente de 1\,000\,\euro{} par an pendant 20 ans
+(fin d'année, taux 3\,\%) comme un flux unique de 20\,000\,\euro{} payé à la date moyenne, 10,5 ans.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer sa valeur et la valeur exacte.
+  \item Montrer que ce raccourci sous-estime \emph{toujours} la valeur d'une rente à flux égaux.
+  \item À quelle date aurait-il fallu placer les 20\,000\,\euro{} ? Comparer à la duration de la rente.
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $20\,000 \times 1{,}03^{-10{,}5} = 14\,664$ contre $1\,000 \times a_{\overline{20}|3\%}
+= 14\,878$ : $-1{,}4\,\%$.
+
+\noindent\textbf{(b)} $t \mapsto v^{\,t}$ est convexe ; par l'inégalité de Jensen, la moyenne des
+$v^{\,t}$ dépasse $v$ élevé à la moyenne des $t$ : $\frac{1}{20}\sum_t v^{\,t} \geq v^{\,10{,}5}$.
+
+\noindent\textbf{(c)} À $t^* = \ln(20\,000/14\,878)/\ln 1{,}03 = 10{,}0$ ans, alors que la duration
+vaut 9,5 ans : date moyenne, date équivalente et duration sont trois notions différentes. Le même
+piège guette qui actualiserait une provision non-vie « à la date moyenne de règlement ».
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~2 (exercices 2.1 à 2.3). \\
+Directive 2009/138/CE, art.~77, §\,2 : la meilleure estimation est la moyenne pondérée par leur
+probabilité des flux de trésorerie futurs, compte tenu de la valeur temporelle de l'argent.
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\fichesuivante
+% =============================================================================================
+\section{Un échéancier lié aux taux}
+% =============================================================================================
+\objectif{valoriser une obligation avec une courbe des taux, et mesurer sa sensibilité aux taux.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Prix} : $P = \sum_{k} C_k\,(1+z_k)^{-k}$, où $z_k$ est le taux zéro-coupon d'échéance
+        $k$ ; $(1+z_k)^{-k}$ est le prix d'un zéro-coupon qui rembourse 1 en $k$.
+  \item \textbf{Taux actuariel} $r$ : le taux unique qui reproduit $P$. Un résumé de la courbe, pas un ingrédient.
+  \item \textbf{Pair} : si le taux facial $c$ dépasse le taux actuariel, l'obligation cote au-dessus du pair.
+  \item \textbf{Taux à terme} implicite : $(1+z_2)^2 = (1+z_1)\,(1+f_{1,2})$.
+  \item \textbf{Duration} $D = \frac{1}{P}\sum_k k\,C_k(1+r)^{-k}$ ; \textbf{sensibilité}
+        $S = D/(1+r)$ ; $\Delta P/P \approx -S\,\Delta r$, corrigé par la convexité.
+  \item Cotation \textbf{pied de coupon} ; montant réglé $=$ prix $+$ coupon couru.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Une obligation est un panier de zéro-coupons : on la valorise flux par flux, chacun à son taux.
+  \item La duration d'un zéro-coupon est sa maturité ; celle d'un portefeuille est la moyenne des
+        durations pondérée par les valeurs.
+  \item Pour confronter actif et passif, raisonner en euros : $S_A \times A$ face à $S_P \times P$,
+        pas $S_A$ face à $S_P$.
+  \item La sensibilité surestime les baisses de prix et sous-estime les hausses (convexité).
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item La duration d'un zéro-coupon de maturité 7 ans vaut 7 ans.
+  \item Une obligation de sensibilité 7 perd exactement 7\,\% si les taux montent de 1 point.
+  \item Deux obligations d'État de même maturité ont le même taux actuariel.
+  \item Le taux à terme $f_{1,2}$ est la prévision du marché pour le taux à un an dans un an.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Vrai.} Un seul flux, à 7 ans. \textbf{2. Faux.} Un peu moins, grâce à la convexité.
+\textbf{3. Faux.} Le taux actuariel dépend du coupon dès que la courbe n'est pas plate
+(exercice~3.b). \textbf{4. Faux.} C'est le taux que l'on peut garantir dès aujourd'hui en combinant
+des zéro-coupons, par absence d'arbitrage ; il intègre aussi une prime de terme, ce n'est pas une prévision.
+\end{corrige}
+
+\begin{exercice}[\astuce répliquer sans connaître la courbe]
+Deux obligations d'État à 3 ans, de nominal 100 et à coupons annuels, cotent : $A$, coupon 5\,\%,
+au prix 105,66 ; $B$, coupon 2\,\%, au prix 97,17.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Trouver les quantités $\alpha$ de $A$ et $\beta$ de $B$ dont la combinaison ne verse rien en
+        années 1 et 2, et 1 en année 3.
+  \item En déduire, sans aucun taux, le prix du zéro-coupon à 3 ans et le taux $z_3$.
+  \item Un intermédiaire propose ce zéro-coupon à 0,93. Que faites-vous ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Coupons : $5\alpha + 2\beta = 0$ ; remboursement : $105\alpha + 102\beta = 1$. D'où
+$\alpha = -1/150$ (vente) et $\beta = 1/60$ (achat).
+
+\noindent\textbf{(b)} Prix $= -105{,}66/150 + 97{,}17/60 = 0{,}9151$, soit
+$z_3 = 0{,}9151^{-1/3} - 1 = 3{,}00\,\%$.
+
+\noindent\textbf{(c)} Le vendre 0,93 et acheter la combinaison 0,9151 : 0,0149 encaissé aujourd'hui,
+et des flux futurs qui s'annulent. C'est l'absence d'arbitrage (unité~2) qui fixe les prix, et c'est
+elle qui permet de reconstituer la courbe à partir des prix d'obligations (\emph{bootstrap}).
+\end{corrige}
+
+\begin{exercice}[\astuce le taux actuariel dépend du coupon]
+La courbe zéro-coupon vaut $z_1 = 2\,\%$, $z_2 = 2{,}5\,\%$, $z_3 = 3\,\%$. On considère trois
+obligations à 3 ans de nominal 100, de coupons 0\,\%, 4\,\% et 10\,\%.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer leurs prix.
+  \item Vérifier que leurs taux actuariels valent 3,000\,\%, 2,974\,\% et 2,942\,\%.
+  \item Pourquoi diffèrent-ils ? Avec quel taux actualise-t-on les flux d'une meilleure estimation ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Facteurs : 0,98039 ; 0,95181 ; 0,91514. Prix : 91,51 ; 102,90 ; 119,99.
+
+\noindent\textbf{(b)} Par exemple $4/1{,}02974 + 4/1{,}02974^2 + 104/1{,}02974^3 = 102{,}90$.
+
+\noindent\textbf{(c)} Le taux actuariel est une moyenne des $z_k$ pondérée par les flux : plus le
+coupon est fort, plus les flux précoces pèsent, et plus le taux actuariel se rapproche des taux
+courts, ici plus bas. Comparer des obligations sur leur taux actuariel peut donc tromper. La
+meilleure estimation actualise chaque flux au taux zéro-coupon de son échéance, jamais à un taux
+actuariel.
+\end{corrige}
+
+\begin{exercice}[\astuce immuniser les fonds propres]
+Un assureur détient 1\,050 d'obligations de sensibilité 10 face à une meilleure estimation de 1\,000
+de sensibilité 15. Ses fonds propres valent 50 (on ignore les impôts).
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Estimer l'effet d'une hausse de 1 point des taux sur l'actif, le passif et les fonds propres ;
+        puis d'une baisse de 1 point.
+  \item Quelle est la sensibilité des fonds propres ?
+  \item Quelle sensibilité d'actif rend les fonds propres insensibles aux taux ? Que se passe-t-il
+        si l'on aligne simplement la sensibilité de l'actif sur celle du passif ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Hausse : actif $-105$, passif $-150$, fonds propres $+45$ (de 50 à 95). Baisse :
+fonds propres $-45$ (de 50 à 5).
+
+\noindent\textbf{(b)} $S_{FP} = (10 \times 1\,050 - 15 \times 1\,000)/50 = -90$ : les fonds propres
+réagissent comme une position de sensibilité $-90$, un fort effet de levier.
+
+\noindent\textbf{(c)} Il faut égaliser les sensibilités \emph{en euros} : $S_A \times 1\,050 = 15
+\times 1\,000$, soit $S_A = 14{,}3$. Avec $S_A = 15$, une hausse de 1 point coûterait encore 7,5,
+soit 15\,\% des fonds propres. Ce raisonnement fonde la gestion actif-passif (séances 5 et 6) et
+le sous-module de risque de taux du SCR (séance 7).
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~3 (exercices 3.1 à 3.4). \\
+Directive 2009/138/CE, art.~75 : valorisation des actifs à leur valeur d'échange ; règlement
+délégué (UE) 2015/35, art.~10 : hiérarchie des méthodes de valorisation, du prix coté sur un
+marché actif aux méthodes alternatives.
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\fichesuivante
+% =============================================================================================
+\section{Un flux aléatoire}
+% =============================================================================================
+\objectif{valoriser un flux qui peut ne pas avoir lieu, à partir d'une table de mortalité.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Valeur actuelle probable} : $V_0 = p \times C \times v^{\,n}$. La probabilité
+        $p$ est une hypothèse actuarielle ; le taux, une donnée de marché.
+  \item \textbf{Table} : ${}_{k}p_x = l_{x+k}/l_x$ ; taux de mortalité $q_x = (l_x - l_{x+1})/l_x$
+        (à ne pas confondre avec la probabilité $q$ de l'unité~5).
+  \item \textbf{Décès au cours de la $k$-ième année}, vu d'aujourd'hui :
+        ${}_{k-1}p_x \; q_{x+k-1} = (l_{x+k-1} - l_{x+k})/l_x$.
+  \item \textbf{Rente viagère temporaire} : $a_{x:\overline{n}|} = \sum_{k=1}^{n} {}_{k}p_x\,v^{\,k}$ ;
+        \textbf{capital décès} temporaire, payé en fin d'année du décès :
+        $\sum_{k=1}^{n} {}_{k-1}p_x\,q_{x+k-1}\,v^{\,k}$.
+  \item \textbf{Mutualisation} : pour $N$ contrats indépendants, l'espérance est multipliée par $N$,
+        l'écart-type seulement par $\sqrt{N}$.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Meilleure estimation : hypothèses réalistes, sans marge de prudence.
+  \item Contrôle : probabilités de décès sur $n$ ans $+$ ${}_{n}p_x = 1$.
+  \item Une hausse de la mortalité fait baisser les rentes et monter les capitaux décès.
+  \item Faire la moyenne des âges avant de calculer les probabilités biaise le résultat : $q_x$ est
+        convexe en $x$.
+  \item La mutualisation réduit l'écart aléatoire autour de la table, pas l'erreur sur la table.
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item La probabilité qu'un assuré de 65 ans décède au cours de la troisième année est $q_{67}$.
+  \item Si la mortalité augmente, la valeur d'une rente viagère baisse.
+  \item La meilleure estimation se calcule avec des tables prudentes.
+  \item Avec cent fois plus de contrats indépendants, l'écart relatif entre sinistres réels et
+        attendus est divisé par dix.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Faux.} C'est ${}_{2}p_{65}\,q_{67}$ : il faut d'abord survivre deux ans. \textbf{2. Vrai.}
+Moins d'arrérages versés. \textbf{3. Faux.} Hypothèses réalistes (directive, art.~77, §\,2).
+\textbf{4. Vrai.} L'écart relatif décroît en $1/\sqrt{N}$ (exercice~4.c).
+\end{corrige}
+
+\begin{exercice}[\astuce le point de modèle trompeur]
+Pour accélérer les calculs, on regroupe les contrats en « points de modèle » (\emph{model points},
+séance~4). Deux assurés, de 40 et 80 ans, ont chacun un capital décès d'un an de 100\,000\,\euro.
+On prend la loi de mortalité du notebook de la séance~4 : $q_x = 0{,}0001\,e^{0{,}1(x-25)}$, et on
+néglige l'actualisation.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer la charge de sinistres attendue.
+  \item La recalculer avec un point de modèle unique : deux contrats d'un assuré de 60 ans, l'âge moyen.
+  \item D'où vient l'écart ? Quel âge unique aurait donné le bon résultat ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $q_{40} = 0{,}000448$ et $q_{80} = 0{,}024469$ : $100\,000 \times (q_{40} + q_{80})
+= 2\,492$\,\euro.
+
+\noindent\textbf{(b)} $q_{60} = 0{,}003312$ : $2 \times 100\,000 \times q_{60} = 662$\,\euro, soit
+73\,\% de moins.
+
+\noindent\textbf{(c)} $q_x$ croît exponentiellement : il est convexe, et la probabilité à l'âge
+moyen est très inférieure à la moyenne des probabilités (Jensen, comme à l'exercice~2.c). L'âge
+équivalent vérifie $q_x = (q_{40} + q_{80})/2$, soit $x = 73{,}3$ ans. Un point de modèle se
+construit sur des contrats homogènes, et se valide en comparant les agrégats (charges attendues,
+meilleure estimation) à ceux du calcul contrat par contrat.
+\end{corrige}
+
+\begin{exercice}[\astuce rentes et capitaux décès : une couverture naturelle]
+On reprend la table et le taux (2\,\%) des exercices 4.3 et 4.4 du polycopié : une rente de
+6\,000\,\euro{} sur 5 ans au plus vaut 26\,943\,\euro{} ; un capital décès de 100\,000\,\euro{} sur
+5 ans vaut 8\,074\,\euro.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Déduire de la table les taux de mortalité $q_{65}$ à $q_{69}$.
+  \item Les multiplier par 1,1 et recalculer les deux valeurs.
+  \item Quel capital décès, sur la même tête, neutraliserait l'effet du choc sur une rente ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $q_{65} = 0{,}01400$, $q_{66} = 0{,}01521$, $q_{67} = 0{,}01751$, $q_{68} = 0{,}01992$,
+$q_{69} = 0{,}02246$.
+
+\noindent\textbf{(b)}
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$k$ & $q$ choqué & ${}_{k}p_{65}$ & $v^{\,k}$ & Arrérage actualisé & Capital décès actualisé \\
+\midrule
+1 & 0,01540 & 0,98460 & 0,98039 & 5\,791,76 & 1\,509,80 \\
+2 & 0,01673 & 0,96812 & 0,96117 & 5\,583,18 & 1\,583,68 \\
+3 & 0,01926 & 0,94948 & 0,94232 & 5\,368,29 & 1\,756,92 \\
+4 & 0,02191 & 0,92868 & 0,92385 & 5\,147,73 & 1\,921,69 \\
+5 & 0,02471 & 0,90573 & 0,90573 & 4\,922,11 & 2\,078,09 \\
+\midrule
+  & & & & \textbf{26\,813,07} & \textbf{8\,850,18} \\
+\bottomrule
+\end{tabular}
+\end{center}
+La rente perd 130,35\,\euro{} ($-0{,}5\,\%$) ; le capital décès gagne 776,59\,\euro{} ($+9{,}6\,\%$).
+
+\noindent\textbf{(c)} $130{,}35 / (776{,}59/100\,000) \approx 16\,800$\,\euro{} de capital décès par
+rente. Les deux risques se compensent en partie ; la formule standard du SCR en tient compte par
+une corrélation négative entre risque de mortalité et risque de longévité (séance~7). La compensation n'est jamais parfaite : âges, durées et populations diffèrent.
+\end{corrige}
+
+\begin{exercice}[\astuce ce que fait la mutualisation, et ce qu'elle ne fait pas]
+Un contrat verse 100\,000\,\euro{} en cas de décès dans l'année ; $q = 1\,\%$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer l'espérance et l'écart-type de la prestation d'un contrat.
+  \item Pour $N$ contrats indépendants, calculer le rapport écart-type sur espérance de la charge
+        totale, pour $N = 100$, $10\,000$ et $1\,000\,000$.
+  \item La vraie probabilité est en fait de 1,1\,\%. De combien la charge réelle dépasse-t-elle la
+        charge attendue, pour $N = 1\,000\,000$ ? Ce risque diminue-t-il avec $N$ ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Espérance $1\,000$\,\euro ; écart-type $100\,000\sqrt{0{,}01 \times 0{,}99} = 9\,950$\,\euro.
+
+\noindent\textbf{(b)} $9{,}95/\sqrt{N}$ : 99,5\,\% ; 9,95\,\% ; 0,995\,\%.
+
+\noindent\textbf{(c)} D'environ 10\,\%, quel que soit $N$ : une erreur sur la table touche tous les
+contrats à la fois. La mutualisation élimine le risque de fluctuation, pas le risque d'erreur
+d'hypothèse. La meilleure estimation est une espérance ; ce qu'elle ne couvre pas est l'objet de la
+marge de risque et du SCR.
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~4 (exercices 4.1 à 4.4) ; notebook
+« Premiers pas en Python actuariel » de la séance~4 (loi de Makeham). \\
+Directive 2009/138/CE, art.~77, §\,2 : moyenne pondérée par les probabilités ; informations
+actuelles et crédibles, hypothèses réalistes.
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\fichesuivante
+% =============================================================================================
+\section{Un flux optionnel}
+% =============================================================================================
+\objectif{valoriser une garantie par réplication, et comprendre pourquoi le scénario moyen ne suffit pas.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Payoffs} : call $\max(S_T - K, 0)$ ; put $\max(K - S_T, 0)$.
+  \item \textbf{Une période}, $S_u = u\,S_0$, $S_d = d\,S_0$, $d < 1+r < u$. Réplication :
+        $\Delta = \dfrac{C_u - C_d}{S_u - S_d}$, $B = \dfrac{C_u - \Delta S_u}{1+r}$,
+        $C_0 = \Delta S_0 + B$.
+  \item \textbf{Probabilité risque-neutre} $q = \dfrac{(1+r)-d}{u-d}$ :
+        $C_0 = \dfrac{q\,C_u + (1-q)\,C_d}{1+r}$. La probabilité réelle $p$ n'intervient pas.
+  \item Sous $q$, $\mathbb{E}_q[S_1] = S_0(1+r)$ : le sous-jacent rapporte en moyenne le taux sans risque.
+  \item \textbf{Parité} : $C_0 - P_0 = S_0 - K\,(1+r)^{-T}$.
+  \item \textbf{Asymétrie} : $\mathbb{E}[\max(X-K,0)] \geq \max(\mathbb{E}[X]-K, 0)$.
+  \item \textbf{Monte-Carlo} : erreur-type $\sigma/\sqrt{N}$ ; intervalle à 95\,\% : $\pm 1{,}96\,\sigma/\sqrt{N}$.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Une garantie plancher est un put vendu par l'assureur ; un capital garanti, un zéro-coupon plus des calls.
+  \item Une garantie qui ne joue pas dans le scénario moyen a quand même une valeur.
+  \item Deux natures de probabilité coexistent : $q$ pour les flux financiers, des hypothèses
+        d'expérience pour les comportements (rachats, mortalité).
+  \item Diviser par 10 l'erreur de Monte-Carlo coûte 100 fois plus de simulations.
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item Deux investisseurs en désaccord sur la probabilité de hausse s'accordent sur le prix de l'option.
+  \item Sous la probabilité risque-neutre, une action rapporte en moyenne le taux sans risque.
+  \item Une garantie qui ne se déclenche pas dans le scénario moyen ne coûte rien.
+  \item Doubler le nombre de simulations divise par deux l'erreur de Monte-Carlo.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Vrai.} Le prix est celui du portefeuille de réplication, qui ne dépend pas de $p$.
+\textbf{2. Vrai.} Par construction de $q$. \textbf{3. Faux.} Exercice~5.c. \textbf{4. Faux.} Par
+$\sqrt{2}$ seulement.
+\end{corrige}
+
+\begin{exercice}[la garantie plancher est un put]
+On reprend l'exercice 5.3 du polycopié : $S_0 = 100$, $u = 1{,}2$, $d = 0{,}9$, $r = 3\,\%$ ; le
+call de prix d'exercice 100 vaut 8,41.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item En déduire le prix du put de prix d'exercice 100 par la parité, puis le vérifier avec $q$.
+  \item Un contrat en unités de compte d'un an investit 100 sur ce support et garantit le
+        remboursement d'au moins 100. Que vaut le contrat pour l'assuré ?
+  \item L'assureur prélève 1\,\% de frais par an. Couvre-t-il le coût de la garantie ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $P_0 = 8{,}41 - 100 + 100/1{,}03 = 5{,}50$. Avec $q = 0{,}4333$ :
+$P_0 = (1-q) \times 10/1{,}03 = 5{,}50$.
+
+\noindent\textbf{(b)} Le contrat verse $\max(S_1, 100) = S_1 + \max(100 - S_1, 0)$ : il vaut
+$100 + 5{,}50 = 105{,}50$.
+
+\noindent\textbf{(c)} Non : la garantie coûte 5,5\,\% de la prime, les frais en rapportent 1\,\%.
+L'écart est un engagement que la meilleure estimation doit faire apparaître (directive, art.~79).
+\end{corrige}
+
+\begin{exercice}[\astuce pourquoi les fonds à capital garanti ont disparu]
+Un fonds rembourse dans un an $100 + \alpha \max(S_1 - 100, 0)$ pour 100 investis : le capital est
+garanti et l'épargnant reçoit une part $\alpha$ de la hausse. On garde $S_0 = 100$, $u = 1{,}2$,
+$d = 0{,}9$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Montrer que le fonds se construit avec un zéro-coupon et $\alpha$ calls.
+  \item Calculer la participation $\alpha$ que le fonds peut offrir pour $r = 5\,\%$, $3\,\%$ et $0\,\%$.
+  \item Que se passe-t-il si $r < 0$ ? Rapprocher de la fiche~1.
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} On achète le zéro-coupon qui rembourse 100, au prix $100/(1+r)$ ; le reste,
+$100 - 100/(1+r)$, achète des calls : $\alpha = \big(100 - 100/(1+r)\big)/C_0$.
+
+\noindent\textbf{(b)}
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$r$ & $q$ & Call $C_0$ & Budget pour les calls & Participation $\alpha$ \\
+\midrule
+5\,\% & 0,5000 & 9,52 & 4,76 & 50\,\% \\
+3\,\% & 0,4333 & 8,41 & 2,91 & 35\,\% \\
+0\,\% & 0,3333 & 6,67 & 0    & 0\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{(c)} Le zéro-coupon coûte plus de 100 : il ne reste rien pour les calls, et le
+capital ne peut même plus être garanti sans perte. Avec les taux nuls ou négatifs, ces fonds sont
+devenus impossibles à construire ; pour la même raison, les garanties de taux des contrats en euros
+sont devenues chères pour les assureurs.
+\end{corrige}
+
+\begin{exercice}[\astuce la garantie invisible au scénario moyen]
+Un contrat en euros a une provision de 100\,000\,\euro{} et un taux minimum garanti de 1\,\%. Dans
+un an, l'assureur sert $\max(1\,\% ; 85\,\% \times R)$, où le rendement $R$ des actifs vaut
+$+5\,\%$ ou $-1\,\%$, avec une probabilité risque-neutre de $\frac{1}{2}$ chacun ; $r = 2\,\%$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Vérifier que $\mathbb{E}_q[R] = r$. Pourquoi est-ce nécessaire ?
+  \item Calculer la meilleure estimation dans le scénario moyen ($R = 2\,\%$), puis en moyenne sur
+        les deux scénarios. Comparer à la provision de 100\,000\,\euro.
+  \item Interpréter l'écart.
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $\frac{1}{2}(5\,\% - 1\,\%) = 2\,\%$ : sous $q$, les actifs rapportent le taux sans
+risque, sinon la valorisation créerait de la valeur à partir du risque pris (test de martingale).
+
+\noindent\textbf{(b)} Scénario moyen : taux servi $\max(1\,\% ; 1{,}7\,\%) = 1{,}7\,\%$, d'où
+$101\,700/1{,}02 = 99\,706$\,\euro, \emph{sous} la provision : le contrat paraît rentable.
+Deux scénarios : $104\,250$ et $101\,000$ (la garantie joue), d'où $102\,625/1{,}02 = 100\,613$\,\euro,
+\emph{au-dessus} de la provision.
+
+\noindent\textbf{(c)} L'écart de 907\,\euro{} est la valeur de la garantie,
+$\mathbb{E}_q[\max(0 ; 1\,\% - 85\,\% R)] \times 100\,000/1{,}02$ : la valeur temps des options et
+garanties. Le scénario moyen ne la voit pas. Elle change ici le signe de la marge de l'assureur :
+c'est pourquoi les meilleures estimations des contrats d'épargne se calculent sur des milliers de
+scénarios (séances 5 et 6).
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~5 (exercices 5.1 à 5.4). \\
+Directive 2009/138/CE, art.~77, §\,2 et art.~79 : la meilleure estimation tient compte de la
+valeur des garanties financières et des options contractuelles.
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\fichesuivante
+% =============================================================================================
+\section{Un contrat d'assurance}
+% =============================================================================================
+\objectif{assembler la meilleure estimation d'un contrat, puis ses provisions techniques.}
+
+\begin{notion}{L'essentiel}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Meilleure estimation} :
+        $\mathrm{BE} = \sum_k \dfrac{\mathbb{E}[\text{prestations}_k] + \mathbb{E}[\text{frais}_k]
+        - \mathbb{E}[\text{primes}_k]}{(1+z_k)^k}$ ; en non-vie, $\mathbb{E}[F_k] = S \times c_k$.
+  \item \textbf{Frontière des contrats} : une prime future n'entre que si l'assureur ne peut ni
+        résilier, ni refuser la prime, ni modifier librement le tarif. Critère juridique, pas comportemental.
+  \item Une meilleure estimation peut être \textbf{négative}. Elle se calcule \textbf{brute} de
+        réassurance : les montants recouvrables figurent à l'actif.
+  \item \textbf{Marge de risque} : $\mathrm{MR} = \mathrm{CoC} \times \sum_{k \geq 0}
+        \mathrm{SCR}_k\,(1+z_{k+1})^{-(k+1)}$, avec un coût du capital de 6\,\%.
+  \item \textbf{Provisions techniques} $=$ BE $+$ MR. Écart avec la provision comptable : prudence
+        des hypothèses et actualisation.
+\end{itemize}
+\end{notion}
+
+\begin{generalisation}{Réflexes et pièges}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Signes : prestations et frais en plus, primes futures en moins.
+  \item Un client fidèle ne fait pas entrer ses primes futures : seul le contrat compte.
+  \item Les rachats ne jouent pas toujours dans le même sens : comparer la valeur de rachat à la
+        meilleure estimation du contrat.
+  \item Flux financiers sous $q$ (unité~5) ; comportements et mortalité avec des hypothèses d'expérience (unité~4).
+\end{itemize}
+\end{generalisation}
+
+\begin{vraifaux}
+  \item La meilleure estimation d'un contrat peut être négative.
+  \item Un assuré automobile fidèle depuis dix ans, sur un contrat annuel résiliable : ses dix
+        prochaines primes entrent dans la meilleure estimation.
+  \item La part des réassureurs vient en déduction de la meilleure estimation.
+  \item Une provision comptable non actualisée dépasse toujours la meilleure estimation.
+\end{vraifaux}
+\begin{corrige}
+\textbf{1. Vrai.} Exercices 6.a et 6.b. \textbf{2. Faux.} Frontière d'un an : seul l'engagement
+contractuel compte. \textbf{3. Faux.} Meilleure estimation brute ; les montants recouvrables sont à
+l'actif (directive, art.~77 et 81). \textbf{4. Faux.} Pas avec des taux négatifs, ni quand la
+provision comptable reflète mal la valeur d'une garantie financière (exercice~5.c) ou retient des
+hypothèses moins lourdes que la réalité.
+\end{corrige}
+
+\begin{exercice}[\astuce prime annuelle ou prime mensuelle]
+Un contrat habitation annuel est souscrit le 1\textsuperscript{er} octobre pour une prime de
+400\,\euro. Au 31 décembre, il reste neuf mois de couverture. On attend des sinistres égaux à
+70\,\% de la prime et des frais de gestion égaux à 10\,\% de la prime, répartis uniformément sur
+l'année ; on néglige l'actualisation.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item La prime a été payée d'avance. Calculer la meilleure estimation au titre des primes au
+        31 décembre ; la comparer à la provision comptable pour primes non acquises (prime $\times$
+        part de la période restant à courir).
+  \item Même question si la prime est payée par mensualités de 400/12\,\euro.
+  \item Le contrat sera tacitement reconduit le 1\textsuperscript{er} octobre suivant, et l'assureur
+        peut alors le résilier ou changer le tarif. Les primes de l'année suivante entrent-elles dans
+        le calcul ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Sinistres et frais à venir : $0{,}75 \times (280 + 40) = 240$\,\euro ; aucune prime
+future. Provision comptable : $0{,}75 \times 400 = 300$\,\euro. Les 60\,\euro{} d'écart sont le
+bénéfice attendu sur la période restante : ils passent dans les fonds propres prudentiels (avant
+marge de risque et impôts différés).
+
+\noindent\textbf{(b)} Les neuf mensualités restantes (300\,\euro) sont dans la frontière : l'assureur
+est engagé jusqu'à l'échéance sans pouvoir changer le tarif. $\mathrm{BE} = 240 - 300 = -60$\,\euro :
+une meilleure estimation négative, pour le même contrat.
+
+\noindent\textbf{(c)} Non : à la reconduction, l'assureur retrouve la liberté de résilier et de
+retarifer. La frontière s'arrête au 30 septembre.
+\end{corrige}
+
+\begin{exercice}[\astuce une meilleure estimation négative]
+Une assurance temporaire décès de 3 ans garantit 100\,000\,\euro{}, payés en fin d'année du décès, à
+un assuré de 50 ans : $q_{50} = 0{,}4\,\%$, $q_{51} = 0{,}45\,\%$, $q_{52} = 0{,}5\,\%$. La prime de
+600\,\euro{} se paie en début d'année si l'assuré est en vie ; les frais valent 50\,\euro{} par an,
+en début d'année. Taux de 2\,\%. On se place à la souscription, avant le paiement de la première prime.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer la meilleure estimation, l'assureur ne pouvant ni résilier ni retarifer pendant 3 ans.
+  \item La recalculer si l'assureur peut résilier ou retarifer à chaque anniversaire.
+  \item L'assuré renonce au contrat juste après la souscription, avant de payer. Est-ce une bonne
+        nouvelle pour l'assureur ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} Probabilités de décès vues d'aujourd'hui : 0,004 ; $0{,}996 \times 0{,}0045 = 0{,}004482$ ;
+$0{,}996 \times 0{,}9955 \times 0{,}005 = 0{,}004958$. Valeur des capitaux décès :
+$400/1{,}02 + 448{,}2/1{,}02^2 + 495{,}8/1{,}02^3 = 1\,290{,}1$\,\euro. Valeur des primes nettes de
+frais : $550 \times (1 + 0{,}996/1{,}02 + 0{,}996 \times 0{,}9955/1{,}02^2) = 1\,611{,}2$\,\euro.
+$\mathrm{BE} = -321{,}1$\,\euro : le contrat est un actif.
+
+\noindent\textbf{(b)} Seule la première année est dans la frontière :
+$400/1{,}02 - 550 = -157{,}8$\,\euro.
+
+\noindent\textbf{(c)} Non : la meilleure estimation passe de $-321$ à 0, soit une perte de
+321\,\euro{} de bénéfices futurs. Pour un contrat rentable, la hausse des rachats est un risque.
+\end{corrige}
+
+\begin{exercice}[\astuce meilleure estimation et provision mathématique d'un contrat en euros]
+Une provision mathématique de 100 est revalorisée au taux $i$ chaque année et versée dans 10 ans.
+On actualise à $r = 2\,\%$ et on néglige la mortalité.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Calculer la meilleure estimation pour $i = 2\,\%$, $i = 2{,}5\,\%$ (taux garanti supérieur au
+        taux sans risque), $i = 1{,}4\,\%$ (l'assureur prélève 0,6 point).
+  \item L'assuré peut racheter aujourd'hui pour 100. Dans chaque cas, un rachat fait-il monter ou
+        baisser la meilleure estimation ?
+\end{enumerate}
+\end{exercice}
+\begin{corrige}
+\textbf{(a)} $\mathrm{BE} = 100\,\big((1+i)/1{,}02\big)^{10}$ : 100,00 ; 105,01 ; 94,27. Quand
+l'assureur sert exactement le taux sans risque, la meilleure estimation égale la provision ; l'écart
+mesure la perte (garantie trop haute) ou la marge (prélèvement) futures.
+
+\noindent\textbf{(b)} Garantie à 2,5\,\% : le rachat remplace 105,01 par 100, la meilleure estimation
+baisse et l'assureur y gagne. Prélèvement de 0,6 point : elle passe de 94,27 à 100, l'assureur y
+perd. C'est pourquoi le SCR teste les rachats à la hausse \emph{et} à la baisse (séance~7).
+\end{corrige}
+
+\begin{refreg}
+\textbf{Pour aller plus loin.} Polycopié de prérequis, unité~6 (exercices 6.1 à 6.4) ; TD~1 de la
+séance~1 (bilan prudentiel). \\
+Directive 2009/138/CE, art.~76 et 77 (provisions techniques, meilleure estimation, marge de risque),
+art.~81 (montants recouvrables au titre de la réassurance). Règlement délégué (UE) 2015/35, art.~18
+(frontière des contrats), art.~37 à 39 (marge de risque, coût du capital de 6\,\% ; la révision de
+Solvabilité~II l'abaisse à partir de 2027, taux à vérifier).
+% Références à ajouter : une ligne par référence, précédée de \\ .
+\end{refreg}
+
+\end{document}

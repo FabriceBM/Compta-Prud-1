@@ -27,7 +27,7 @@ Fabrice Borel-Mathurin (ACPR-DEAR ; Laboratoire SAF, Université Claude Bernard 
 │   │   └── *.csv, *.qmd     données des TD, notes et énoncés en texte
 │   ├── _modele/         modèle de page de séance (make seance)
 │   └── index.qmd        liste des séances
-├── prerequis/           (2) polycopié de prérequis (LaTeX) : version étudiant et version corrigée
+├── prerequis/           (2) polycopié de prérequis et ses fiches de synthèse (LaTeX) : versions étudiant et corrigée
 ├── editions/            (3) supports figés tels que distribués, une année par dossier ; jamais modifiés
 ├── a-classer/           (4) boîte de dépôt : y poser le nouveau matériel, il sera rangé ensuite
 ├── archive/             versions remplacées, gardées pour mémoire ; pas publiées

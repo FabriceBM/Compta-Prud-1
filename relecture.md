@@ -81,3 +81,19 @@ site. Écarts volontaires, à valider :
   (La séance 1 a désormais sa source : voir § 3 bis.)
 - **Séance 3** : diapositives et énoncé du TD 3.5 (seul le corrigé est déposé).
 - Fichiers Excel des TD, s'ils sont distribués.
+
+## 6. Polycopié de prérequis
+
+Relevés en écrivant les fiches de synthèse (`prerequis/fiches.tex`, décembre 2026), qui reprennent
+les notations du polycopié et dont les chiffres ont été vérifiés par calcul.
+
+| # | Où | Constat | Correction proposée |
+|---|----|---------|---------------------|
+| 19 | `prerequis/U2` à `U6`, boîtes « Références » | La mention « [Références d'articles à préciser avant diffusion.] » s'imprime dans la version étudiant. | Compléter avant diffusion. Références sûres : RD art. 18 (frontière des contrats, U2 et U6) ; RD art. 37 à 39 (marge de risque, coût du capital de 6 %, U6) ; RD art. 10 (hiérarchie des méthodes de valorisation, U3) ; directive art. 79 (options et garanties, U5, déjà cité). À vérifier : sous-module de risque de taux (U3), RD art. 165 à 167 ; segmentation (U4), directive art. 80. |
+| 20 | `U3-echeancier-taux.tex` l. 260 ; `U5-flux-optionnel.tex` l. 12 et 291 ; `U6-contrat-assurance.tex` l. 275 et 280 | Renvois à une « unité 7 » (gestion actif-passif) et à une « unité 8 » (projection stochastique) : le polycopié s'arrête à l'unité 6. | Renvoyer aux séances 5 et 6 du cours, ou écrire ces deux unités. |
+
+## 7. Autres points relevés en passant
+
+| # | Où | Constat | Correction proposée |
+|---|----|---------|---------------------|
+| 21 | `seances/04_be-vie/diapos.tex` l. 450-462 (« UC avec garantie plancher en crise ») | Avec V(t) = 100 000 × (0,99 × 0,97)^t, on obtient 92 218 en année 2 et 75 309 en année 7, et non 92 285 et 76 727 ; le coût de la garantie en cas de décès en année 7 vaut donc 24 691, et non 23 273. | Recalculer les points du graphique et le coût. |

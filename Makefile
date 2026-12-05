@@ -22,7 +22,7 @@ EDITION ?=
 .PHONY: help pdf check-latex site site-enseignant preview code check check-links seance release clean
 
 help:
-	@echo "make pdf                    compile diapositives (diapos.tex), feuilles de TD (td.tex) et polycopié de prérequis"
+	@echo "make pdf                    compile diapositives (diapos.tex), feuilles de TD (td.tex), polycopié de prérequis et ses fiches"
 	@echo "make check-latex            échoue s'il reste une erreur LaTeX dans les PDF compilés"
 	@echo "make site                   construit le site dans _site/ (corrigés publiés selon chaque page)"
 	@echo "make site-enseignant        même site, tous les corrigés visibles, dans _site-enseignant/ (jamais publié)"
@@ -52,10 +52,14 @@ pdf:
 	@cd prerequis && ($(LATEXMK) -f -jobname=prerequis main.tex > /dev/null 2>&1 || echo "    erreurs LaTeX : voir prerequis/prerequis.log")
 	@cd prerequis && ($(LATEXMK) -f -jobname=prerequis-corrige -usepretex='\def\Corrige{}' main.tex > /dev/null 2>&1 \
 	  || echo "    erreurs LaTeX : voir prerequis/prerequis-corrige.log")
+	@echo "==> prerequis/fiches.tex : fiches de synthèse (version étudiant, puis corrigée)"
+	@cd prerequis && ($(LATEXMK) -f fiches.tex > /dev/null 2>&1 || echo "    erreurs LaTeX : voir prerequis/fiches.log")
+	@cd prerequis && ($(LATEXMK) -f -jobname=fiches-corrige -usepretex='\def\Corrige{}' fiches.tex > /dev/null 2>&1 \
+	  || echo "    erreurs LaTeX : voir prerequis/fiches-corrige.log")
 
 check-latex: pdf
 	@! grep -n -A2 '^! ' $(DIAPOS:.tex=.log) $(TDS:.tex=.log) $(TDS:td.tex=td-corrige.log) \
-	  prerequis/prerequis.log prerequis/prerequis-corrige.log \
+	  prerequis/prerequis.log prerequis/prerequis-corrige.log prerequis/fiches.log prerequis/fiches-corrige.log \
 	  || (echo "ERREUR : erreurs LaTeX ci-dessus (le PDF est produit, mais incomplet ou faux à cet endroit)"; exit 1)
 	@echo "==> check-latex OK : aucune erreur LaTeX"
 
@@ -103,6 +107,8 @@ release: pdf
 	@for f in $(TDS:.tex=.pdf) $(TDS:td.tex=td-corrige.pdf); do \
 	  cp $$f editions/$(EDITION)/$$(basename $$(dirname $$f))_$$(basename $$f); done
 	cp prerequis/prerequis.pdf prerequis/prerequis-corrige.pdf editions/$(EDITION)/
+	cp prerequis/fiches.pdf editions/$(EDITION)/prerequis-fiches.pdf
+	cp prerequis/fiches-corrige.pdf editions/$(EDITION)/prerequis-fiches-corrige.pdf
 	@echo "==> editions/$(EDITION)/ : ajouter une ligne à editions/README.md, puis"
 	@echo "    git add editions && git commit -m 'Édition $(EDITION)' && git tag $(EDITION)"
 
@@ -110,5 +116,6 @@ clean:
 	-@for f in $(DIAPOS); do (cd $$(dirname $$f) && latexmk -C diapos.tex > /dev/null 2>&1); done
 	-@for f in $(TDS); do (cd $$(dirname $$f) && latexmk -C td.tex > /dev/null 2>&1; latexmk -C -jobname=td-corrige td.tex > /dev/null 2>&1); done
 	-@cd prerequis && latexmk -C -jobname=prerequis main.tex > /dev/null 2>&1; latexmk -C -jobname=prerequis-corrige main.tex > /dev/null 2>&1
+	-@cd prerequis && latexmk -C fiches.tex > /dev/null 2>&1; latexmk -C -jobname=fiches-corrige fiches.tex > /dev/null 2>&1
 	rm -f seances/*/diapos.nav seances/*/diapos.snm seances/*/diapos.vrb
 	rm -rf _site _site-enseignant _build .quarto

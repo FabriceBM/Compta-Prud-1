@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: make disponible
         run: command -v make || (apt-get update && apt-get install -y --no-install-recommends make)
-      - name: Compiler diapositives et polycopié
+      - name: Compiler diapositives, feuilles de TD, polycopié et fiches
         run: make pdf
       - name: Erreurs LaTeX (signalées, sans bloquer la publication)
         run: make check-latex
@@ -43,6 +43,7 @@ jobs:
             seances/*/diapos.pdf
             seances/*/td*.pdf
             prerequis/prerequis*.pdf
+            prerequis/fiches*.pdf
 
   code:
     name: Notebooks et scripts (make code)
