@@ -14,6 +14,9 @@ notion, des exercices plus complexes. Elle se termine par le lien avec Solvabili
 références réglementaires correspondantes.
 
 - [Polycopié, version étudiant (PDF)](prerequis.pdf)
+- [Fiches de synthèse (PDF)](fiches.pdf) : pour chaque unité, l'essentiel (formules, réflexes,
+  pièges), un vrai-ou-faux pour se tester de mémoire et des exercices qui complètent ceux du
+  polycopié ; ★ signale un exercice astucieux. Une fiche par feuille, imprimée en recto verso.
 
 | Unité | Ingrédient ajouté | Notion | Généralisation |
 |:-----:|-------------------|--------|----------------|
@@ -29,4 +32,5 @@ références réglementaires correspondantes.
 ::: {.corrige}
 ## Corrigés
 - [Polycopié avec les corrigés (PDF)](prerequis-corrige.pdf)
+- [Fiches de synthèse avec les corrigés (PDF)](fiches-corrige.pdf)
 :::

@@ -18,6 +18,7 @@ seances/*/diapos.pdf
 seances/*/td.pdf
 seances/*/td-corrige.pdf
 prerequis/prerequis*.pdf
+prerequis/fiches*.pdf
 prerequis/unites/
 
 # ---- Site (make site) ----
