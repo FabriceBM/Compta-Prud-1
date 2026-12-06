@@ -27,6 +27,8 @@ inverse, paradoxe). Mêmes notations et même préambule que le polycopié ; mê
   (`make pdf`, puis vérifier le nombre de pages de `fiches.pdf` : 12).
 - Ajouter un exercice ou une référence : le mode d'emploi est en tête de `fiches.tex` ; chaque
   fiche se termine par une boîte « Pour aller plus loin » où ajouter des références.
+- Sources : chaque référence ou donnée datée des fiches renvoie, en commentaire `% Source : …`, au
+  support déposé d'où elle vient ; rien d'autre ne s'imprime (`CLAUDE.md`, « Sources »).
 - Tous les chiffres des corrigés ont été vérifiés par calcul ; en modifier un, c'est revoir ceux
   qui en dépendent dans le même exercice.
 

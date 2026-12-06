@@ -4,6 +4,10 @@ Relevés en rangeant le dépôt (octobre 2026). **Ce n'est pas une relecture com
 points rencontrés en chemin, à trancher par l'enseignant. Rien du contenu pédagogique n'a été modifié ;
 seules ont été faites les corrections nécessaires à la compilation ou à l'exécution (voir l'historique git).
 
+Les « corrections proposées » et les références qu'elles citent viennent de Claude, pas d'un support
+déposé : ce sont des pistes, à vérifier sur les textes avant toute reprise dans un support
+(`CLAUDE.md`, « Sources »).
+
 « Diapos V3 » désigne `editions/2025-2026/07_scr-mcr-fonds-propres_diapos.pdf`, dont la source LaTeX
 n'est pas dans le dépôt : les mêmes erreurs y figurent, à corriger dans la source.
 
@@ -89,7 +93,7 @@ les notations du polycopié et dont les chiffres ont été vérifiés par calcul
 
 | # | Où | Constat | Correction proposée |
 |---|----|---------|---------------------|
-| 19 | `prerequis/U2` à `U6`, boîtes « Références » | La mention « [Références d'articles à préciser avant diffusion.] » s'imprime dans la version étudiant. | Compléter avant diffusion. Références sûres : RD art. 18 (frontière des contrats, U2 et U6) ; RD art. 37 à 39 (marge de risque, coût du capital de 6 %, U6) ; RD art. 10 (hiérarchie des méthodes de valorisation, U3) ; directive art. 79 (options et garanties, U5, déjà cité). À vérifier : sous-module de risque de taux (U3), RD art. 165 à 167 ; segmentation (U4), directive art. 80. |
+| 19 | `prerequis/U2` à `U6`, boîtes « Références » | La mention « [Références d'articles à préciser avant diffusion.] » s'imprime dans la version étudiant. | Compléter avant diffusion, à partir des textes. Les fiches de synthèse ne reprennent aucun de ces numéros d'articles tant qu'ils ne sont pas vérifiés. Coût du capital (U6) : 6 % dans U6 (l. 156 et 216) et dans le cours d'introduction 2025-2026 (`editions/2025-2026/01_introduction_cours.pdf`, p. 12), qui annonce sa réduction à 5 % par la révision de Solvabilité II (p. 20 et 28) : taux et date d'application à vérifier. |
 | 20 | `U3-echeancier-taux.tex` l. 260 ; `U5-flux-optionnel.tex` l. 12 et 291 ; `U6-contrat-assurance.tex` l. 275 et 280 | Renvois à une « unité 7 » (gestion actif-passif) et à une « unité 8 » (projection stochastique) : le polycopié s'arrête à l'unité 6. | Renvoyer aux séances 5 et 6 du cours, ou écrire ces deux unités. |
 
 ## 7. Autres points relevés en passant
@@ -97,3 +101,4 @@ les notations du polycopié et dont les chiffres ont été vérifiés par calcul
 | # | Où | Constat | Correction proposée |
 |---|----|---------|---------------------|
 | 21 | `seances/04_be-vie/diapos.tex` l. 450-462 (« UC avec garantie plancher en crise ») | Avec V(t) = 100 000 × (0,99 × 0,97)^t, on obtient 92 218 en année 2 et 75 309 en année 7, et non 92 285 et 76 727 ; le coût de la garantie en cas de décès en année 7 vaut donc 24 691, et non 23 273. | Recalculer les points du graphique et le coût. |
+| 22 | `ressources/glossaire.qmd`, `ressources/textes.qmd` | Pages rédigées par Claude (octobre 2026) : les numéros d'articles, dates et liens qu'elles donnent ne viennent pas d'un support déposé. | À vérifier sur les textes, comme tout contenu rédigé par Claude (`CLAUDE.md`, « Sources »). |

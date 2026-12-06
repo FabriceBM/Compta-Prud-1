@@ -9,6 +9,19 @@ Tout le contenu destiné aux étudiants et la documentation du dépôt sont en f
 réglementaires : ceux de la version française des textes ([glossaire](ressources/glossaire.qmd)),
 l'anglais entre parenthèses à la première occurrence.
 
+## Sources : ne jamais inventer une source de vérité
+C'est la règle qui prime sur toutes les autres. Tout contenu produit pour le cours (fiche,
+diapositive, TD, corrigé, page du site) ne s'appuie que sur des supports que l'enseignant a déposés,
+dans le dépôt ou sur son ordinateur, et qu'il a déjà relus : polycopié, diapositives, notes,
+notebooks, PDF d'`editions/`.
+- Chaque référence (article, texte, taux réglementaire, date, donnée de marché) renvoie à l'un de
+  ces supports : indiquer en commentaire le fichier et la ligne ou la page (`% Source : …`).
+- Ce qui ne s'y trouve pas ne s'imprime pas, même si on croit le savoir : le signaler dans
+  `relecture.md` comme « à vérifier », en disant d'où vient l'information.
+- Deux supports se contredisent : ne pas trancher, signaler les deux dans `relecture.md`.
+- Un contenu rédigé par Claude (glossaire, textes de référence, `relecture.md`, fiches) n'est pas
+  une source : il cite lui-même ses sources.
+
 ## L'enseignant dépose du matériel au fil de l'eau
 Il arrive dans `a-classer/` ou à la racine de `main` (« Add files via upload »). Pour chaque fichier :
 
@@ -35,7 +48,8 @@ Il arrive dans `a-classer/` ou à la racine de `main` (« Add files via upload �
 - **On signale** dans [`relecture.md`](relecture.md), sans le modifier, tout point de fond : erreur
   réglementaire ou de calcul, incohérence entre supports, source manquante. Citer le fichier, la ligne
   ou la page, et la référence réglementaire (directive 2009/138/CE, règlement délégué (UE) 2015/35).
-  Ne citer un article que si on en est sûr ; sinon écrire « à vérifier ».
+  Ne citer un article que s'il figure dans un support déposé (voir « Sources ») ; sinon écrire
+  « à vérifier ».
 
 ## Ne jamais
 - Versionner un sujet d'examen, des notes, une liste d'étudiants ou un document interne : le dépôt est

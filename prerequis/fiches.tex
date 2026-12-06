@@ -16,6 +16,9 @@
 %       corrigé (n'apparaît que dans fiches-corrige.pdf)
 %       \end{corrige}
 %   - une référence : une ligne dans la boîte « Pour aller plus loin » qui clôt la fiche.
+%  Sources (CLAUDE.md, « Sources ») : chaque référence réglementaire, taux ou donnée datée renvoie
+%  à un support déposé par l'enseignant, indiqué en commentaire « Source : ». Ce qui n'y figure
+%  pas ne s'imprime pas : le signaler dans relecture.md.
 %  Version étudiant : chaque fiche commence sur une page impaire (\fichesuivante) ; imprimée en
 %  recto verso, une fiche tient sur une feuille tant qu'elle ne dépasse pas deux pages (c'est le
 %  cas des six fiches). Version corrigée : les fiches s'enchaînent, sans page blanche.
@@ -127,7 +130,7 @@ de ses sinistres en quelques années.
 \end{corrige}
 
 \begin{exercice}[\astuce le taux négatif]
-En 2020, un zéro-coupon d'État à 2 ans, remboursé 100, cote 100,40.
+Un zéro-coupon d'État à 2 ans, remboursé 100, cote 100,40.
 \begin{enumerate}[label=(\alph*),nosep]
   \item Calculer son taux actuariel.
   \item Un assureur doit verser 1\,M\euro{} dans deux ans. Que vaut cet engagement actualisé à ce taux ?
@@ -141,11 +144,9 @@ En 2020, un zéro-coupon d'État à 2 ans, remboursé 100, cote 100,40.
 que son montant. Provisionner coûte plus que payer.
 
 \noindent\textbf{(c)} En théorie, c'est un gain sans risque de 0,40 par titre : un arbitrage. En
-pratique, détenir des billets en masse a un coût (stockage, transport, assurance, sécurité), et les
-dépôts bancaires étaient eux-mêmes rémunérés à un taux négatif (le taux de la facilité de dépôt de
-la BCE est resté négatif de 2014 à 2022). L'absence d'arbitrage ne borne donc pas les taux à zéro.
-Les taux sans risque de l'EIOPA ont été négatifs sur les maturités courtes pendant plusieurs années :
-les formules de la fiche s'appliquent telles quelles.
+pratique, détenir des billets en masse a un coût (stockage, transport, assurance, sécurité) :
+l'absence d'arbitrage ne borne donc pas les taux à zéro, et les formules de la fiche s'appliquent
+telles quelles à un taux négatif.
 \end{corrige}
 
 \begin{exercice}[\astuce même « 3\,\% », deux valeurs]
@@ -169,6 +170,7 @@ générateur de scénarios (séances 5 et 6) : vérifier la convention avant de 
 \textbf{Pour aller plus loin.} Polycopié de prérequis, unité~1 (exercices 1.1 à 1.4). \\
 Directive 2009/138/CE, art.~77, §\,2 : actualisation des flux futurs au moyen de la courbe des
 taux sans risque pertinente.
+% Source : prerequis/U1-flux-certain.tex, l. 141 ; U3-echeancier-taux.tex, l. 267.
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
@@ -231,6 +233,7 @@ $74\,\%$ à 1\,\%.
 l'actualisation : la valeur d'un engagement long dépend alors surtout de la partie extrapolée de
 la courbe, qui n'est pas une donnée de marché. D'où l'importance réglementaire de la méthode
 d'extrapolation et du taux vers lequel elle converge (séance~4).
+% Source : seances/04_be-vie/diapos.tex, l. 977-1006 (Smith-Wilson, dernier point liquide, UFR).
 \end{corrige}
 
 \begin{exercice}[\astuce deux taux de rendement]
@@ -281,6 +284,7 @@ piège guette qui actualiserait une provision non-vie « à la date moyenne de r
 \textbf{Pour aller plus loin.} Polycopié de prérequis, unité~2 (exercices 2.1 à 2.3). \\
 Directive 2009/138/CE, art.~77, §\,2 : la meilleure estimation est la moyenne pondérée par leur
 probabilité des flux de trésorerie futurs, compte tenu de la valeur temporelle de l'argent.
+% Source : prerequis/U4-flux-aleatoire.tex, l. 253 (U2, l. 177, cite l'article 77 sans paragraphe).
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
@@ -396,9 +400,9 @@ le sous-module de risque de taux du SCR (séance 7).
 
 \begin{refreg}
 \textbf{Pour aller plus loin.} Polycopié de prérequis, unité~3 (exercices 3.1 à 3.4). \\
-Directive 2009/138/CE, art.~75 : valorisation des actifs à leur valeur d'échange ; règlement
-délégué (UE) 2015/35, art.~10 : hiérarchie des méthodes de valorisation, du prix coté sur un
-marché actif aux méthodes alternatives.
+Directive 2009/138/CE, art.~75 : les actifs sont valorisés au montant pour lequel ils pourraient
+être échangés entre parties informées et consentantes.
+% Source : prerequis/U3-echeancier-taux.tex, l. 264.
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
@@ -445,12 +449,14 @@ marché actif aux méthodes alternatives.
 \begin{corrige}
 \textbf{1. Faux.} C'est ${}_{2}p_{65}\,q_{67}$ : il faut d'abord survivre deux ans. \textbf{2. Vrai.}
 Moins d'arrérages versés. \textbf{3. Faux.} Hypothèses réalistes (directive, art.~77, §\,2).
+% Source : prerequis/U4-flux-aleatoire.tex, l. 253-257.
 \textbf{4. Vrai.} L'écart relatif décroît en $1/\sqrt{N}$ (exercice~4.c).
 \end{corrige}
 
 \begin{exercice}[\astuce le point de modèle trompeur]
 Pour accélérer les calculs, on regroupe les contrats en « points de modèle » (\emph{model points},
 séance~4). Deux assurés, de 40 et 80 ans, ont chacun un capital décès d'un an de 100\,000\,\euro.
+% Source : seances/04_be-vie/diapos.tex, l. 1189-1190 ; model points : l. 623-668.
 On prend la loi de mortalité du notebook de la séance~4 : $q_x = 0{,}0001\,e^{0{,}1(x-25)}$, et on
 néglige l'actualisation.
 \begin{enumerate}[label=(\alph*),nosep]
@@ -506,8 +512,8 @@ $k$ & $q$ choqué & ${}_{k}p_{65}$ & $v^{\,k}$ & Arrérage actualisé & Capital 
 La rente perd 130,35\,\euro{} ($-0{,}5\,\%$) ; le capital décès gagne 776,59\,\euro{} ($+9{,}6\,\%$).
 
 \noindent\textbf{(c)} $130{,}35 / (776{,}59/100\,000) \approx 16\,800$\,\euro{} de capital décès par
-rente. Les deux risques se compensent en partie ; la formule standard du SCR en tient compte par
-une corrélation négative entre risque de mortalité et risque de longévité (séance~7). La compensation n'est jamais parfaite : âges, durées et populations diffèrent.
+rente. Les deux risques se compensent en partie, jamais parfaitement : âges, durées et populations
+diffèrent.
 \end{corrige}
 
 \begin{exercice}[\astuce ce que fait la mutualisation, et ce qu'elle ne fait pas]
@@ -536,6 +542,7 @@ marge de risque et du SCR.
 « Premiers pas en Python actuariel » de la séance~4 (loi de Makeham). \\
 Directive 2009/138/CE, art.~77, §\,2 : moyenne pondérée par les probabilités ; informations
 actuelles et crédibles, hypothèses réalistes.
+% Source : prerequis/U4-flux-aleatoire.tex, l. 253-257.
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
@@ -601,9 +608,10 @@ $100 + 5{,}50 = 105{,}50$.
 
 \noindent\textbf{(c)} Non : la garantie coûte 5,5\,\% de la prime, les frais en rapportent 1\,\%.
 L'écart est un engagement que la meilleure estimation doit faire apparaître (directive, art.~79).
+% Source : prerequis/U5-flux-optionnel.tex, l. 304.
 \end{corrige}
 
-\begin{exercice}[\astuce pourquoi les fonds à capital garanti ont disparu]
+\begin{exercice}[\astuce le fonds à capital garanti quand les taux baissent]
 Un fonds rembourse dans un an $100 + \alpha \max(S_1 - 100, 0)$ pour 100 investis : le capital est
 garanti et l'épargnant reçoit une part $\alpha$ de la hausse. On garde $S_0 = 100$, $u = 1{,}2$,
 $d = 0{,}9$.
@@ -631,9 +639,8 @@ $r$ & $q$ & Call $C_0$ & Budget pour les calls & Participation $\alpha$ \\
 \end{center}
 
 \noindent\textbf{(c)} Le zéro-coupon coûte plus de 100 : il ne reste rien pour les calls, et le
-capital ne peut même plus être garanti sans perte. Avec les taux nuls ou négatifs, ces fonds sont
-devenus impossibles à construire ; pour la même raison, les garanties de taux des contrats en euros
-sont devenues chères pour les assureurs.
+capital ne peut même plus être garanti sans perte. Pour la même raison, une garantie de taux d'un
+contrat en euros coûte d'autant plus cher à l'assureur que les taux sont bas.
 \end{corrige}
 
 \begin{exercice}[\astuce la garantie invisible au scénario moyen]
@@ -661,12 +668,14 @@ $\mathbb{E}_q[\max(0 ; 1\,\% - 85\,\% R)] \times 100\,000/1{,}02$ : la valeur te
 garanties. Le scénario moyen ne la voit pas. Elle change ici le signe de la marge de l'assureur :
 c'est pourquoi les meilleures estimations des contrats d'épargne se calculent sur des milliers de
 scénarios (séances 5 et 6).
+% Source : seances/05_stochastique-alm/diapos.tex, l. 814 (5 000 à 10 000 scénarios en production).
 \end{corrige}
 
 \begin{refreg}
 \textbf{Pour aller plus loin.} Polycopié de prérequis, unité~5 (exercices 5.1 à 5.4). \\
 Directive 2009/138/CE, art.~77, §\,2 et art.~79 : la meilleure estimation tient compte de la
 valeur des garanties financières et des options contractuelles.
+% Source : prerequis/U5-flux-optionnel.tex, l. 301-306.
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
@@ -685,8 +694,10 @@ valeur des garanties financières et des options contractuelles.
         résilier, ni refuser la prime, ni modifier librement le tarif. Critère juridique, pas comportemental.
   \item Une meilleure estimation peut être \textbf{négative}. Elle se calcule \textbf{brute} de
         réassurance : les montants recouvrables figurent à l'actif.
+        % Source : editions/2025-2026/01_introduction_cours.pdf, p. 17 (actif, R0140).
   \item \textbf{Marge de risque} : $\mathrm{MR} = \mathrm{CoC} \times \sum_{k \geq 0}
         \mathrm{SCR}_k\,(1+z_{k+1})^{-(k+1)}$, avec un coût du capital de 6\,\%.
+        % Source : prerequis/U6-contrat-assurance.tex, l. 148-156 ; 01_introduction_cours.pdf, p. 12.
   \item \textbf{Provisions techniques} $=$ BE $+$ MR. Écart avec la provision comptable : prudence
         des hypothèses et actualisation.
 \end{itemize}
@@ -712,7 +723,7 @@ valeur des garanties financières et des options contractuelles.
 \begin{corrige}
 \textbf{1. Vrai.} Exercices 6.a et 6.b. \textbf{2. Faux.} Frontière d'un an : seul l'engagement
 contractuel compte. \textbf{3. Faux.} Meilleure estimation brute ; les montants recouvrables sont à
-l'actif (directive, art.~77 et 81). \textbf{4. Faux.} Pas avec des taux négatifs, ni quand la
+l'actif. \textbf{4. Faux.} Pas avec des taux négatifs, ni quand la
 provision comptable reflète mal la valeur d'une garantie financière (exercice~5.c) ou retient des
 hypothèses moins lourdes que la réalité.
 \end{corrige}
@@ -790,15 +801,16 @@ mesure la perte (garantie trop haute) ou la marge (prélèvement) futures.
 \noindent\textbf{(b)} Garantie à 2,5\,\% : le rachat remplace 105,01 par 100, la meilleure estimation
 baisse et l'assureur y gagne. Prélèvement de 0,6 point : elle passe de 94,27 à 100, l'assureur y
 perd. C'est pourquoi le SCR teste les rachats à la hausse \emph{et} à la baisse (séance~7).
+% Source : seances/07_scr-mcr-fonds-propres/notes.qmd, l. 98-99.
 \end{corrige}
 
 \begin{refreg}
 \textbf{Pour aller plus loin.} Polycopié de prérequis, unité~6 (exercices 6.1 à 6.4) ; TD~1 de la
 séance~1 (bilan prudentiel). \\
-Directive 2009/138/CE, art.~76 et 77 (provisions techniques, meilleure estimation, marge de risque),
-art.~81 (montants recouvrables au titre de la réassurance). Règlement délégué (UE) 2015/35, art.~18
-(frontière des contrats), art.~37 à 39 (marge de risque, coût du capital de 6\,\% ; la révision de
-Solvabilité~II l'abaisse à partir de 2027, taux à vérifier).
+Directive 2009/138/CE, art.~76 et 77 : provisions techniques, meilleure estimation et marge de risque.
+% Source : prerequis/U6-contrat-assurance.tex, l. 288-293.
+% Articles du règlement délégué (frontière des contrats, marge de risque) non repris : U6 les
+% laisse « à vérifier avant diffusion » (relecture.md, n° 19).
 % Références à ajouter : une ligne par référence, précédée de \\ .
 \end{refreg}
 
